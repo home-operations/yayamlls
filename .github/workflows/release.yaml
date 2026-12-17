@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Mise
-        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
           cache: false
           experimental: true
@@ -48,12 +48,14 @@ jobs:
       contents: read
       id-token: write
       packages: write
-    uses: docker/github-builder/.github/workflows/build.yml@a31d2311da4d55e21b978c1c52bab82ba97d51ee # v1.19.0
+    uses: docker/github-builder/.github/workflows/build.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
     with:
       build-args: |
         VERSION=${{ github.ref_name }}
         REVISION=${{ github.sha }}
         GO_VERSION=${{ needs.versions.outputs.go-version }}
+      compression: zstd
+      force-compression: true
       meta-images: ghcr.io/${{ github.repository }}
       meta-tags: |
         type=semver,pattern={{version}}
@@ -77,6 +79,7 @@ jobs:
     if: ${{ github.event_name == 'release' }}
     uses: $/.github/workflows/goreleaser.yaml
     permissions:
+      attestations: write
       contents: write
       id-token: write
     with:
