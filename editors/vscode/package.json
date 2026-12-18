@@ -24,7 +24,7 @@
     "vscode-languageclient": "^10.1.2"
   },
   "devDependencies": {
-    "@types/node": "^24.19.5",
+    "@types/node": "^26.6.12",
     "@types/vscode": "^1.150.0",
     "typescript": "^7.0.2"
   },
